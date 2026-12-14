@@ -16,3 +16,24 @@ const urls = [
 ];
 
 // your code
+
+async function loadOrNull(url){
+  try{
+    const response = await fetch(url)
+    if (!response.ok) return null
+    return await response.json()
+  }catch(e){
+    return null
+  }
+}
+
+async function main(){
+  for (const url of urls){
+    const data = await loadOrNull(url)
+
+    if(data !== null) console.log("Loaded")
+    else console.log("Failed")
+  }
+}
+
+main()

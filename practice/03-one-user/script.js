@@ -12,3 +12,13 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+
+async function oneUser(){
+    const response = await fetch(API + "/users/1");
+    const user = await response.json();
+    console.log(`Name: ${user.name}`)
+    console.log(`Email: ${user.email}`)
+    console.log(`City: ${user.address.city}`)
+}
+
+oneUser();

@@ -13,4 +13,19 @@
 
 const API = "https://jsonplaceholder.typicode.com";
 
-// your code
+
+async function postData(){
+    const response = await fetch(API + "/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: "My post", body: "Hello", userId: 1 }),
+    })
+    const data = await response.json()
+
+    console.log("Status: "+response.status)
+    console.log(`ID: ${data.userId}`)
+    console.log(`Title: ${data.title}`)
+
+}
+
+postData()

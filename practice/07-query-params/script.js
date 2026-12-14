@@ -12,3 +12,13 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+
+async function queryParams(){
+    const res = await fetch(API + "/posts?userId=2&_limit=3")
+    const data = await res.json()
+
+    console.log(data.length)
+    console.log(data.every((d)=> d.userId === 2))
+}
+
+queryParams()
